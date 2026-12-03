@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+/* Headers: Forma DJR Banner from Blue Ridge's Adobe Fonts kit where the page is allowed to load it; otherwise the stack falls to Helvetica Neue / Arial as the guidelines direct. */
+
+/* Blue Ridge Engineering Explorables: component styles. Every value is a token. */
+body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 24px; letter-spacing: -0.03em; background: var(--surface); color: var(--ink); }
+.bx-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; padding: var(--space-4); }
+.bx-stack { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); max-width: 420px; }
+
+/* Focus: 3px ring with a 2px gap in the surface colour */
+.bx-btn:focus-visible, .bx-choice:focus-visible, .bx-step button:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+
+/* ---------- Title block (engineering drawing title block) ---------- */
+.bx-titleblock { display: grid; grid-template-columns: auto 1fr auto; background: var(--brcc-navy); color: var(--on-navy);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; }
+.bx-titleblock__logo { background: var(--surface-raised); display: grid; place-items: center; padding: var(--space-6) var(--space-8); }
+.bx-titleblock__logo img { display: block; height: 40px; width: auto; }
+.bx-titleblock__main { padding: var(--space-3) var(--space-4); min-width: 0; }
+.bx-titleblock__org { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 600; opacity: .88; margin: 0; }
+.bx-titleblock__name { font-family: var(--font-display); font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: 0; margin: var(--space-1) 0 0; text-wrap: balance; }
+.bx-titleblock__sheet { background: var(--brcc-gold); color: var(--on-gold); padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + var(--chamfer));
+  clip-path: polygon(var(--chamfer) 0, 100% 0, 100% 100%, 0 100%); display: grid; align-content: center; gap: 2px; text-align: right; }
+.bx-titleblock__k { font-size: 13px; line-height: 16px; font-weight: 600; }
+.bx-titleblock__v { font-family: var(--font-mono); font-size: 18px; line-height: 24px; font-weight: 500; }
+.bx-titleblock__fields { grid-column: 1 / -1; display: flex; border-top: var(--hairline) solid rgba(255,255,255,.28); }
+.bx-titleblock__field { flex: 1 1 0; padding: var(--space-2) var(--space-4); border-right: var(--hairline) solid rgba(255,255,255,.28); }
+.bx-titleblock__field:last-child { border-right: 0; }
+
+/* ---------- Buttons ---------- */
+.bx-btn { font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; min-height: 44px; padding: 0 var(--space-4);
+  border-radius: var(--radius-md); border: var(--stroke) solid var(--control-border); background: var(--surface-raised); color: var(--ink); cursor: pointer;
+  transition: background-color .16s cubic-bezier(.22,1,.36,1), border-color .16s cubic-bezier(.22,1,.36,1); }
+.bx-btn:hover { border-color: var(--navy-ink); }
+.bx-btn--primary { background: var(--brand-block); border-color: var(--brand-block); color: var(--on-navy); }
+.bx-btn--primary:hover { background: var(--brcc-navy); border-color: var(--navy-ink); }
+.bx-btn--load { background: var(--brcc-gold); border-color: var(--brcc-gold); color: var(--on-gold); }
+.bx-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Choice (prediction / orientation / shape): selected = brand block with one summit cut */
+.bx-choice { font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; min-height: 44px; padding: 0 var(--space-4);
+  border-radius: var(--radius-md); border: var(--stroke) solid var(--control-border); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
+.bx-choice[aria-pressed="true"] { background: var(--brand-block); border-color: var(--brand-block); color: var(--on-navy);
+  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%); }
+
+/* ---------- Stepper ---------- */
+.bx-step { display: inline-grid; grid-template-columns: 44px 72px 44px; align-items: center; border: var(--stroke) solid var(--control-border);
+  border-radius: var(--radius-md); background: var(--surface-raised); overflow: hidden; }
+.bx-step button { font: inherit; font-size: 20px; font-weight: 600; height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.bx-step button:disabled { opacity: .4; cursor: not-allowed; }
+.bx-step output { font-family: var(--font-mono); font-size: 18px; line-height: 24px; font-weight: 500; text-align: center;
+  border-left: var(--hairline) solid var(--line); border-right: var(--hairline) solid var(--line); height: 44px; display: grid; place-items: center; }
+
+/* ---------- Callout (feedback). No side stripes: a full tint plus a leading glyph ---------- */
+.bx-callout { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md);
+  background: var(--surface-sunken); color: var(--ink); font-size: 15px; line-height: 22px; max-width: 65ch; }
+.bx-callout__glyph { width: 28px; height: 28px; display: grid; place-items: center; font-weight: 700; font-size: 15px; border-radius: var(--radius-sm);
+  background: var(--surface-raised); color: var(--ink); }
+.bx-callout--pass { background: var(--pass-soft); } .bx-callout--pass .bx-callout__glyph { color: var(--pass); }
+.bx-callout--fail { background: var(--fail-soft); } .bx-callout--fail .bx-callout__glyph { color: var(--fail-ink); }
+.bx-callout--caution { background: var(--gold-soft); } .bx-callout--caution .bx-callout__glyph { background: var(--brcc-gold); color: var(--on-gold); }
+
+/* ---------- Dimension readout: a measurement drawn like a dimension line ---------- */
+.bx-dim { display: grid; grid-template-columns: var(--stroke) 1fr auto 1fr var(--stroke); align-items: center; gap: 0; color: var(--ink); }
+.bx-dim__tick { height: 18px; background: var(--ink); }
+.bx-dim__line { height: var(--hairline); background: var(--ink); position: relative; }
+.bx-dim__line--l::before, .bx-dim__line--r::after { content: ""; position: absolute; top: -4px; border: 4.5px solid transparent; }
+.bx-dim__line--l::before { left: 0; border-right: 8px solid var(--ink); border-left: 0; }
+.bx-dim__line--r::after { right: 0; border-left: 8px solid var(--ink); border-right: 0; }
+.bx-dim__value { font-family: var(--font-mono); font-size: 18px; line-height: 24px; font-weight: 500; padding: 0 var(--space-2); white-space: nowrap; }
+.bx-dim__label { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--ink-muted); margin: 0 0 var(--space-1); }
+
+/* ---------- Force legend ---------- */
+.bx-legend { display: flex; gap: var(--space-4); flex-wrap: wrap; font-size: 14px; line-height: 20px; }
+.bx-legend__item { display: inline-flex; align-items: center; gap: var(--space-1); }
+.bx-legend__sw { width: 22px; height: 8px; border-radius: var(--radius-sm); }
+.bx-sw--tension { background: var(--tension); } .bx-sw--compression { background: var(--compression); } .bx-sw--idle { background: var(--idle); }
+
+/* ---------- Results log ---------- */
+.bx-log { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; background: var(--surface-raised); border-radius: var(--radius-sm); }
+.bx-log th { text-align: left; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--ink-muted); padding: var(--space-2) var(--space-3); border-bottom: var(--stroke) solid var(--control-border); }
+.bx-log td { padding: var(--space-2) var(--space-3); border-bottom: var(--hairline) solid var(--line); vertical-align: top; }
+.bx-log td.num { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.bx-log td.empty { color: var(--ink-muted); }
+
+@media (prefers-reduced-motion: reduce) { .bx-btn { transition: none; } }
+
+/* ---------- Two-tone heading (the guidelines' "Brand & Style / Guidelines" move) ---------- */
+.bx-heading { font-family: var(--font-display); font-size: 28px; line-height: 32px; letter-spacing: 0; margin: 0; text-wrap: balance; }
+.bx-heading__lead { font-weight: 500; color: var(--navy-ink); }
+.bx-heading__key { font-weight: 700; color: var(--brcc-ridge); }
+
+/* ---------- Section tab: rounded label in a brand color ---------- */
+.bx-tab { display: inline-block; font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: 0;
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); color: var(--on-navy); background: var(--brcc-navy); }
+.bx-tab--ridge { background: var(--brcc-ridge); } .bx-tab--red { background: var(--brcc-red); }
+.bx-tab--gold { background: var(--brcc-gold); color: var(--on-gold); }
